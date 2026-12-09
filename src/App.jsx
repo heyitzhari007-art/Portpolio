@@ -1,52 +1,39 @@
 
-import React, { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import SwarmCursor from './components/SwarmCursor'
 import AppRoutes from './components/AppRoutes'
 
+const sectionIds = {
+  '/': 'home',
+  '/about': 'about',
+  '/skills': 'skills',
+  '/projects': 'projects',
+  '/contact': 'contact',
+}
+
 function App() {
-  const navigate = useNavigate()
   const { pathname } = useLocation()
+  const navigate = useNavigate()
 
-  useEffect(() => {
-    const navigation = performance.getEntriesByType('navigation')[0]
-
-    if (navigation?.type === 'reload' && pathname !== '/') {
-      navigate('/', { replace: true })
-    }
-  }, [])
-
-  useEffect(() => {
-    const sectionIds = {
-      '/': 'home',
-      '/about': 'about',
-      '/skills': 'skills',
-      '/projects': 'projects',
-      '/contact': 'contact',
-    }
-
-    const section = document.getElementById(sectionIds[pathname])
-
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' })
-    }
-  }, [pathname])
-
-  return (
-    <SwarmCursor
-      count={800}
-      size={2.6}
-      spread={90}
-      swirl={0.6}
-      clickEffect="burst"
-      style={{ height: 'auto', minHeight: '100vh', overflow: 'visible' }}
-    >
-      <Navbar navigate={navigate} />
-
-      <AppRoutes />
-    </SwarmCursor>
+  const initialLoadWasReload = useRef(
+    performance.getEntriesByType('navigation')[0]?.type === 'reload'
   )
+
+  useEffect(() => {
+    if (initialLoadWasReload.current && pathname !== '/') {
+      initialLoadWasReload.current = false
+      navigate('/', { replace: true })
+      return
+    }
+
+    initialLoadWasReload.current = false
+
+    const section = document.getElementById(sectionIds[pathname] ?? 'home')
+
+    section?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [pathname, navigate])
+
+  return <AppRoutes />
 }
 
 export default App

@@ -1,6 +1,4 @@
-import React from 'react' 
 import Projectcords from './ProjectCards'
-import {props} from 'react'
 
 function Project() {
   return (

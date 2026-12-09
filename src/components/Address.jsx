@@ -1,5 +1,3 @@
-import React from 'react'
-
 function Addres() {
     const address=[{
         name:"My address",

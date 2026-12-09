@@ -1,17 +1,45 @@
-import React from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
+const linkClassName = `
+  relative isolate overflow-hidden rounded-lg cursor-pointer
+  transition-colors duration-300 hover:text-white
+  after:content-[''] after:absolute after:inset-0 after:bg-[#00e5ff]
+  after:[clip-path:polygon(0_0,0_0,0_100%,0_100%)]
+  after:transition-all after:duration-500 after:ease-in-out after:z-[-1]
+  hover:after:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%)]
+`
 
-function Navbar({ navigate }) {
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/skills', label: 'Skill' },
+  { to: '/projects', label: 'Project' },
+  { to: '/contact', label: 'Contact' },
+]
+
+function Navbar() {
+  const { pathname } = useLocation()
+
   return (
-    <nav className="sticky top-0 z-50 min-h-16 h-auto w-full max-w-full bg-red-300 ">
-      <div className="flex min-w-0 w-full max-w-full flex-wrap fond-thin font-serif justify-center items-center text-lg sm:text-2xl gap-3 p-4">
-        <button type="button" onClick={() => navigate('/')} className="hover:text-blue-300">Home</button>
-        <button type="button" onClick={() => navigate('/about')} className="hover:text-blue-300">About</button>
-        <button type="button" onClick={() => navigate('/skills')} className="hover:text-blue-300">Skill</button>
-        <button type="button" onClick={() => navigate('/projects')} className="hover:text-blue-300">Project</button>
-        <button type="button" onClick={() => navigate('/contact')} className="hover:text-blue-300">Contect</button>
+    <nav aria-label="Primary navigation" className="sticky top-2 z-50 mx-auto flex min-h-16 w-[calc(100%-2rem)] max-w-[500px] items-center justify-center rounded-full bg-gradient-to-r from-gray-300 to-neutral-600">
+      <div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-3 font-serif text-lg font-thin sm:gap-x-5 sm:text-xl">
+        {links.map(({ to, label }) => (
+          <Link
+            key={to}
+            to={to}
+            className={linkClassName}
+            onClick={() => {
+              if (pathname === to) {
+                const sectionId = to === '/' ? 'home' : to.slice(1)
+                document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            }}
+          >
+            {label}
+          </Link>
+        ))}
       </div>
-      
+
     </nav>
   )
 }

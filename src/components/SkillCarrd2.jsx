@@ -1,5 +1,3 @@
-import React from 'react'
-
 function SkillCarrd2() {
   return (
     <div>

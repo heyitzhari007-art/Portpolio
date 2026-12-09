@@ -1,13 +1,12 @@
-import React from 'react'
 import SkillCard from './SkillCard'
 import SkillCarrd2 from './SkillCarrd2'
 
 function Skill() {
   return (
     
-    <div className="min-h-screen h-auto w-full max-w-full min-w-0 bg-gray-400 flex flex-col items-center p-2 col-span-3 justify-center">
-         <div className="bg-green-200 w-28 h-8  flex justify-center items-center text-center
-         rounded-lg text-2xl hover:bg-gray-300 transition duration-500 hover:scale-105">
+    <div className="h-screen bg-red-600 flex-col  w-full max-w-full min-w-0  flex  items-center   justify-center">
+         <div className=" w-28  flex justify-center items-center text-center mb-10
+         rounded-lg text-3xl font-bold hover:bg-gray-300 transition duration-500 hover:scale-105">
             skill
          </div>
 
@@ -17,24 +16,24 @@ function Skill() {
                 <h1 className="underline text-2xl">Frontend</h1>
                 <div>
                 <ul className="min-w-0 font-mono break-words [overflow-wrap:anywhere]">
-                    <li> React.js</li>
-                                <li>Next.js</li>
+                            <li> React.js</li>
+                            <li>Next.js</li>
                             <li> HTML5</li>
                             <li> CSS3</li>
                             <li> JavaScript</li>
-                                <li>Tailwind CSS</li>
-                             <li>shadcn/ui</li>
+                            <li>Tailwind CSS</li>
+                            <li>shadcn/ui</li>
                             
                     </ul>
                     </div>    
                 </div>
 
 
-            <div className="flex h-full w-full min-w-0 flex-col rounded-lg bg-red-400 p-2 break-words [overflow-wrap:anywhere]">
+            <div className="flex  w-full min-w-0 flex-col rounded-lg  p-2 break-words [overflow-wrap:anywhere]">
                  <SkillCard/>
             </div>
             
-            <div className="flex h-full w-full min-w-0 flex-col rounded-lg bg-red-400 p-2 break-words [overflow-wrap:anywhere]">
+            <div className="flex  w-full min-w-0 flex-col rounded-lg bg-red-400 p-2 break-words [overflow-wrap:anywhere]">
                      <SkillCarrd2/>
             </div>
         </div>

@@ -1,5 +1,3 @@
-import React from 'react'
-
 function Footeraddres() {
   return (
     <div className='mx-auto flex w-full max-w-2xl min-w-0 flex-col gap-4'>
@@ -14,7 +12,7 @@ function Footeraddres() {
             <input type="text" placeholder='Enter your message' className='w-full max-w-full min-w-0 border border-gray-300 p-2 rounded-lg'/>
         </div >
         
-        <button className='flex w-full max-w-96 self-center items-center justify-center rounded-lg bg-blue-500 p-2 text-center text-white'>Submit</button>
+        <button type="button" className='flex w-full max-w-96 self-center items-center justify-center rounded-lg bg-blue-500 p-2 text-center text-white cursor-pointer'>Submit</button>
 
 
     </div>

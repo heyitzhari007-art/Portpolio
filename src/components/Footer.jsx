@@ -1,4 +1,3 @@
-import React from 'react'
 import Addres from './Address'
 import Footeraddres from './ContactForm'
 

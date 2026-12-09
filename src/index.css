@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+.box {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    border-radius: 16px;
+    align-items: center;
+    justify-content: center;
+}
+
+.box::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+        transparent 0%,
+        #00e5ff 15%,
+        transparent 30%
+    );
+    animation: spin 4s linear infinite;
+    z-index: 0;
+}
+
+.box::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: white;
+    border-radius: 14px;
+    z-index: 1;
+}
+
+.box > div {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -16,7 +16,7 @@ function ProjectCards() {
 
   return (
     <div className="grid w-full max-w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
-        {project.map((project,index) => (
+        {project.map(project => (
             <div
                 className="min-w-0 max-w-full"
                 key={project.title}
